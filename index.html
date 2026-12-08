@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zee's Collection — Luxury Hair & Personal Shopping Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0907;
+      --surface: #15110d;
+      --surface-2: #1d1712;
+      --ink: #faf5eb;
+      --muted: #b9ab92;
+      --border: rgba(212, 175, 55, 0.24);
+      --gold: #d4af37;
+      --gold-bright: #f2d06b;
+      --gold-soft: rgba(212, 175, 55, 0.13);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 22px 48px rgba(212, 175, 55, 0.16);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 118px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #120e0a 0%, #2a2012 50%, #120e0a 100%);
+      border-bottom: 1px solid var(--border);
+      color: var(--gold-bright);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Black & Gold Hero */
+    header.hero {
+      padding: 44px 0 24px;
+      text-align: center;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #f7df8b 0%, var(--gold) 55%, #b88a1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 34px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #120e0a;
+      border-color: var(--gold);
+    }
+
+    /* 4-Item Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 24px;
+      margin-bottom: 54px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(242, 208, 107, 0.55);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #1d1712;
+      overflow: hidden;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .media img {
+      transform: scale(1.03);
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(14, 11, 8, 0.88);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .specs {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .option-block {
+      margin-bottom: 14px;
+    }
+
+    .option-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .option-label strong {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .pill-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .cart-action-area {
+      margin-top: auto;
+    }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #120e0a;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-add:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-add:active {
+      transform: scale(0.99);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 34px;
+      border-radius: 9px;
+      border: none;
+      background: var(--gold);
+      color: #120e0a;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-readout {
+      flex: 1;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Sections Below */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .panel-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Vietnamese Donor Price Table */
+    .length-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .len-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .len-btn.active {
+      background: var(--gold);
+      color: #120e0a;
+      border-color: var(--gold);
+    }
+
+    .donor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .donor-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .donor-lace {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .donor-weight {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .donor-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .btn-outline-gold {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold-soft);
+    }
+
+    /* Personal Shopping & Policy Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .info-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .info-text {
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Fixed Bottom Oval Order Bubble */
+    .floating-cart-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .cart-bubble {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: min(350px, 100%);
+      max-width: 540px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f5d87d 0%, var(--gold) 100%);
+      color: #120e0a;
+      border: 1.5px solid rgba(255, 248, 220, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-bubble:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-bubble-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .cart-count-pill {
+      background: #120e0a;
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cart-bubble-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .cart-cta-label {
+      background: rgba(18, 14, 10, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Order Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 22px 12px;
+      font-size: 0.9rem;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .cart-row-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cart-row-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .cart-row-option {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cart-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .mini-qty button {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--gold-bright);
+      padding: 0 3px;
+    }
+
+    .cart-row-subtotal {
+      font-size: 0.86rem;
+      font-weight: 800;
+      min-width: 72px;
+      text-align: right;
+      color: var(--gold-bright);
+    }
+
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 16px;
+      border-top: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .total-amount {
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #120e0a;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-copy-order {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: var(--gold);
+      color: #120e0a;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Zee's Collection &bull; Luxury Hair &amp; Personal Shopping</div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="brand-mark">Zee's Collection</div>
+      <h1>Curated Hair &amp; Sourcing</h1>
+      <p>Explore signature curls, Vietnamese donor hair, and personal shopping finds from Europe &amp; Vietnam—select your options and send orders straight to WhatsApp.</p>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Filter items">
+      <button class="filter-btn active" data-filter="all">All Featured</button>
+      <button class="filter-btn" data-filter="donor">Vietnamese Donor</button>
+      <button class="filter-btn" data-filter="curls">Curly &amp; Pixiel</button>
+    </div>
+
+    <main class="grid" id="catalog">
+      <!-- 1. Curly Hair (R5,200) -> IMG_4664.jpg -->
+      <article
+        class="card"
+        data-id="curly-hair"
+        data-category="curls"
+        data-name="Curly Hair"
+        data-price="5200"
+      >
+        <div class="media">
+          <span class="tag">Curly Hair</span>
+          <img src="IMG_4664.jpg" alt="Zee's Collection curly hair" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="price-row">
+            <h2 class="title">Curly Hair</h2>
+            <span class="price card-price">R5,200</span>
+          </div>
+          <p class="specs">Signature Volume &amp; Soft Curl Definition</p>
+
+          <div class="option-block">
+            <div class="option-label">
+              <span>Option</span>
+              <strong class="selected-option-text">Signature Curly</strong>
+            </div>
+            <div class="pills">
+              <button type="button" class="pill-btn selected" data-option="Signature Curly" data-price="5200">Signature (R5,200)</button>
+              <button type="button" class="pill-btn" data-option="Custom Length / Enquiry" data-price="5200">Custom Length</button>
+            </div>
+          </div>
+
+          <div class="cart-action-area"></div>
+        </div>
+      </article>
+
+      <!-- 2. Vietnamese Donor Hair 2x6 (R3,800) -> IMG_4669.jpg -->
+      <article
+        class="card"
+        data-id="vietnamese-donor-2x6"
+        data-category="donor"
+        data-name="Vietnamese Donor Hair (2x6)"
+        data-price="3800"
+      >
+        <div class="media">
+          <span class="tag">Donor 2x6</span>
+          <img src="IMG_4669.PNG" alt="Vietnamese donor hair 2x6" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="price-row">
+            <h2 class="title">Vietnamese Donor 2x6</h2>
+            <span class="price card-price">R3,800</span>
+          </div>
+          <p class="specs">2x6 Closure &bull; Smooth Donor Cuticle</p>
+
+          <div class="option-block">
+            <div class="option-label">
+              <span>Selection</span>
+              <strong class="selected-option-text">2x6 Standard (R3,800)</strong>
+            </div>
+            <div class="pills">
+              <button type="button" class="pill-btn selected" data-option="2x6 Standard (R3,800)" data-price="3800">2x6 (R3,800)</button>
+              <button type="button" class="pill-btn" data-option="2x6 Longer Length" data-price="4800">Longer (R4,800)</button>
+            </div>
+          </div>
+
+          <div class="cart-action-area"></div>
+        </div>
+      </article>
+
+      <!-- 3. Vietnamese Donor Hair 5x5 8 Inch (R3,500) -> IMG_4670.jpg -->
+      <article
+        class="card"
+        data-id="vietnamese-donor-5x5-8in"
+        data-category="donor"
+        data-name="Vietnamese Donor Hair (5x5 8 Inch)"
+        data-price="3500"
+      >
+        <div class="media">
+          <span class="tag">5x5 • 8 Inch</span>
+          <img src="IMG_4670.jpg" alt="Vietnamese donor hair 5x5 8 inch" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="price-row">
+            <h2 class="title">Vietnamese Donor 5x5 (8")</h2>
+            <span class="price card-price">R3,500</span>
+          </div>
+          <p class="specs">5x5 Closure &bull; 8 Inch Bob / Short Length</p>
+
+          <div class="option-block">
+            <div class="option-label">
+              <span>Selection</span>
+              <strong class="selected-option-text">5x5 8 Inch</strong>
+            </div>
+            <div class="pills">
+              <button type="button" class="pill-btn selected" data-option="5x5 8 Inch" data-price="3500">8 Inch (R3,500)</button>
+              <button type="button" class="pill-btn" data-option="5x5 10 Inch" data-price="4500">10 Inch (R4,500)</button>
+            </div>
+          </div>
+
+          <div class="cart-action-area"></div>
+        </div>
+      </article>
+
+      <!-- 4. Pixiel Curls SDD -> IMG_4672.jpg -->
+      <article
+        class="card"
+        data-id="pixiel-curls-sdd"
+        data-category="curls"
+        data-name="Pixiel Curls SDD"
+        data-price="1750"
+      >
+        <div class="media">
+          <span class="tag">Pixiel Curls SDD</span>
+          <img src="IMG_4672.jpg" alt="Pixiel Curls SDD" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="price-row">
+            <h2 class="title">Pixiel Curls SDD</h2>
+            <span class="price card-price">R1,750</span>
+          </div>
+          <p class="specs">Select Length or Colour Option</p>
+
+          <div class="option-block">
+            <div class="option-label">
+              <span>Length / Colour</span>
+              <strong class="selected-option-text">20 Inch</strong>
+            </div>
+            <div class="pills">
+              <button type="button" class="pill-btn selected" data-option="20 Inch" data-price="1750">20" R1,750</button>
+              <button type="button" class="pill-btn" data-option="20 Inch (Other Colours)" data-price="1800">20" Colour R1,800</button>
+              <button type="button" class="pill-btn" data-option="22 Inch" data-price="2250">22" R2,250</button>
+              <button type="button" class="pill-btn" data-option="24 Inch" data-price="2700">24" R2,700</button>
+              <button type="button" class="pill-btn" data-option="26 Inch" data-price="3200">26" R3,200</button>
+              <button type="button" class="pill-btn" data-option="28 Inch" data-price="3800">28" R3,800</button>
+              <button type="button" class="pill-btn" data-option="30 Inch" data-price="4950">30" R4,950</button>
+            </div>
+          </div>
+
+          <div class="cart-action-area"></div>
+        </div>
+      </article>
+    </main>
+
+    <div class="sections-stack">
+      <!-- Vietnamese Donor Hair Price List Section -->
+      <section class="panel" id="donorPriceSection">
+        <div class="panel-head">
+          <h2>Vietnamese Donor Hair Price List</h2>
+        </div>
+        <p class="panel-sub">Select an inch length below to compare 2×6, 5×5, and 13×4 prices from Zee's Collection and add directly to your order.</p>
+
+        <div class="length-bar" id="lengthBar"></div>
+        <div class="donor-grid" id="donorGrid"></div>
+      </section>
+
+      <!-- Personal Shopping (Europe & Vietnam) -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Personal Shopping (Europe &amp; Vietnam)</h2>
+        </div>
+        <p class="panel-sub">Browse items sourced on personal shopping trips to Europe and Vietnam, or request specific luxury &amp; boutique pieces.</p>
+
+        <div class="two-col">
+          <div class="info-card">
+            <div class="info-title">Europe &amp; Vietnam Sourcing</div>
+            <p class="info-text">Items are hand-selected during scheduled sourcing runs in Europe and Vietnam. Stock moves fast—share screenshots or item details early to lock in your spot.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-title">How to Order Personal Finds</div>
+            <p class="info-text">Tap the order bubble at the bottom to send your hair selection or personal shopping request on WhatsApp with your item names, sizes/lengths, and delivery address.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal Shopping & Hair Policy -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Personal Shopping &amp; Order Policy</h2>
+        </div>
+        <p class="panel-sub">Please review before placing a hair or personal shopping order with Zee's Collection.</p>
+
+        <div class="two-col">
+          <div class="info-card">
+            <div class="info-title">Payment &amp; Deposits</div>
+            <p class="info-text">Orders and sourcing requests require payment confirmation before dispatch or item purchase. Unconfirmed orders are not reserved.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-title">Sourcing &amp; Shipping Timelines</div>
+            <p class="info-text">Personal shopping items from Europe and Vietnam depend on trip dates, supplier availability, and international/local courier transit. Updates are shared as progress happens.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-title">Sourcing &amp; Runner Fees</div>
+            <p class="info-text">Any agreed personal shopping, sourcing, or courier/runner fees are non-refundable once shopping or dispatch has started.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-title">Inspection &amp; Returns</div>
+            <p class="info-text">Please inspect your parcel upon arrival and report any concerns within 24 hours. Hair and personal shopping items must remain unused and in original condition for any approved review.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      Zee's Collection &bull; WhatsApp: 067 009 5801
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom Oval Order Bubble -->
+  <div class="floating-cart-wrap">
+    <button type="button" class="cart-bubble" id="openCartBtn" aria-label="Open order summary">
+      <span class="cart-bubble-left">
+        <span>Order Bag</span>
+        <span class="cart-count-pill" id="bubbleCount">0</span>
+      </span>
+      <span class="cart-bubble-right">
+        <span id="bubbleTotal">R0</span>
+        <span class="cart-cta-label">View Order</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Your Zee's Collection Order</h3>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close order summary">&times;</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <div class="total-box">
+        <span>Total</span>
+        <span class="total-amount" id="modalTotal">R0</span>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn-send" id="whatsappOrderBtn" href="#" target="_blank" rel="noopener">Send Full Order on WhatsApp</a>
+        <button type="button" class="btn-copy-order" id="copyFullOrderBtn">Copy Order Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27670095801";
+    const cart = new Map();
+
+    // Vietnamese Donor Hair price chart from reference sheet (IMG_4663.jpg)
+    const DONOR_CHART = [
+      { inch: 8,  weight: "200g (2 bundles)", p2x6: 3500,  p5x5: 4000,  p13x4: 5700 },
+      { inch: 10, weight: "200g (2 bundles)", p2x6: 4000,  p5x5: 4500,  p13x4: 6200 },
+      { inch: 12, weight: "200g (2 bundles)", p2x6: 4800,  p5x5: 5300,  p13x4: 7000 },
+      { inch: 14, weight: "200g (2 bundles)", p2x6: 5200,  p5x5: 5700,  p13x4: 7400 },
+      { inch: 16, weight: "300g (3 bundles)", p2x6: 6350,  p5x5: 6850,  p13x4: 8850 },
+      { inch: 18, weight: "300g (3 bundles)", p2x6: 6700,  p5x5: 7200,  p13x4: 8900 },
+      { inch: 20, weight: "300g (3 bundles)", p2x6: 7300,  p5x5: 7800,  p13x4: 9500 },
+      { inch: 22, weight: "300g (3 bundles)", p2x6: 8000,  p5x5: 8500,  p13x4: 10200 },
+      { inch: 24, weight: "300g (3 bundles)", p2x6: 9000,  p5x5: 9500,  p13x4: 11200 },
+      { inch: 26, weight: "300g (3 bundles)", p2x6: 11200, p5x5: 11700, p13x4: 13400 },
+      { inch: 28, weight: "300g (3 bundles)", p2x6: 11500, p5x5: 12000, p13x4: 13700 },
+      { inch: 30, weight: "300g (3 bundles)", p2x6: 12500, p5x5: 13000, p13x4: 14700 },
+      { inch: 32, weight: "300g (3 bundles)", p2x6: 13850, p5x5: 14500, p13x4: 15500 },
+      { inch: 34, weight: "300g (3 bundles)", p2x6: 14330, p5x5: 14890, p13x4: 15990 }
+    ];
+
+    let activeDonorInch = 16;
+
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function formatRand(num) {
+      return "R" + Number(num).toLocaleString("en-ZA");
+    }
+
+    function addToCart(id, name, price, option) {
+      const key = `${id}::${option}`;
+      const existing = cart.get(key);
+      if (existing) {
+        existing.qty += 1;
+        cart.set(key, existing);
+      } else {
+        cart.set(key, { key, id, name, price: Number(price), option, qty: 1 });
+      }
+      syncAllUI();
+      showToast(`Added ${name}`);
+    }
+
+    function updateQty(key, newQty) {
+      const item = cart.get(key);
+      if (!item) return;
+      if (newQty <= 0) {
+        cart.delete(key);
+      } else {
+        item.qty = newQty;
+        cart.set(key, item);
+      }
+      syncAllUI();
+    }
+
+    function getSelectedOption(card) {
+      return card.querySelector(".selected-option-text").textContent.trim();
+    }
+
+    function getSelectedPrice(card) {
+      const activePill = card.querySelector(".pill-btn.selected");
+      return Number(activePill ? activePill.dataset.price : card.dataset.price);
+    }
+
+    function renderCardAction(card) {
+      const area = card.querySelector(".cart-action-area");
+      const id = card.dataset.id;
+      const name = card.dataset.name;
+      const price = getSelectedPrice(card);
+      card.querySelector(".card-price").textContent = formatRand(price);
+
+      const option = getSelectedOption(card);
+      const key = `${id}::${option}`;
+      const existing = cart.get(key);
+
+      if (!existing || existing.qty <= 0) {
+        area.innerHTML = `<button type="button" class="btn-add">Add to Bag</button>`;
+        area.querySelector(".btn-add").addEventListener("click", () => {
+          addToCart(id, name, price, option);
+        });
+      } else {
+        area.innerHTML = `
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn dec-btn" aria-label="Decrease quantity">&minus;</button>
+            <span class="qty-readout">${existing.qty} in bag</span>
+            <button type="button" class="qty-btn inc-btn" aria-label="Increase quantity">+</button>
+          </div>
+        `;
+        area.querySelector(".dec-btn").addEventListener("click", () => updateQty(key, existing.qty - 1));
+        area.querySelector(".inc-btn").addEventListener("click", () => updateQty(key, existing.qty + 1));
+      }
+    }
+
+    function renderDonorSection() {
+      const bar = document.getElementById("lengthBar");
+      bar.innerHTML = DONOR_CHART.map(
+        (row) => `
+          <button type="button" class="len-btn ${row.inch === activeDonorInch ? "active" : ""}" data-inch="${row.inch}">
+            ${row.inch}"
+          </button>
+        `
+      ).join("");
+
+      bar.querySelectorAll(".len-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDonorInch = Number(btn.dataset.inch);
+          renderDonorSection();
+        });
+      });
+
+      const current = DONOR_CHART.find((r) => r.inch === activeDonorInch) || DONOR_CHART[0];
+      const cols = [
+        { lace: "2×6 Closure", price: current.p2x6 },
+        { lace: "5×5 Closure", price: current.p5x5 },
+        { lace: "13×4 Frontal", price: current.p13x4 }
+      ];
+
+      const grid = document.getElementById("donorGrid");
+      grid.innerHTML = cols
+        .map(
+          (c) => `
+          <div class="donor-col">
+            <div>
+              <div class="donor-lace">${c.lace} — ${current.inch} Inch</div>
+              <div class="donor-weight">${current.weight}</div>
+              <div class="donor-price">${formatRand(c.price)}</div>
+            </div>
+            <button
+              type="button"
+              class="btn-outline-gold add-donor-btn"
+              data-name="Vietnamese Donor Hair (${c.lace})"
+              data-option="${current.inch} Inch • ${current.weight}"
+              data-price="${c.price}"
+            >
+              Add ${current.inch}" ${c.lace.split(" ")[0]} to Bag
+            </button>
+          </div>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll(".add-donor-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = `donor-${btn.dataset.name}-${btn.dataset.option}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          addToCart(id, btn.dataset.name, Number(btn.dataset.price), btn.dataset.option);
+        });
+      });
+    }
+
+    function buildFullOrderText() {
+      if (cart.size === 0) {
+        return "Hi Zee's Collection! I'd like to enquire about your hair and personal shopping.";
+      }
+      let total = 0;
+      const lines = ["Hi Zee's Collection! I'd like to order:", ""];
+      cart.forEach((item) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        lines.push(`• ${item.qty}x ${item.name}`);
+        lines.push(`  Option: ${item.option} | ${formatRand(sub)}`);
+      });
+      lines.push("", `Total: ${formatRand(total)}`);
+      return lines.join("\n");
+    }
+
+    function syncFloatingBubbleAndModal() {
+      let count = 0;
+      let total = 0;
+      cart.forEach((item) => {
+        count += item.qty;
+        total += item.price * item.qty;
+      });
+
+      document.getElementById("bubbleCount").textContent = count;
+      document.getElementById("bubbleTotal").textContent = formatRand(total);
+      document.getElementById("modalTotal").textContent = formatRand(total);
+
+      const itemsContainer = document.getElementById("cartItemsContainer");
+      if (cart.size === 0) {
+        itemsContainer.innerHTML = `<div class="cart-empty">Your order bag is empty. Tap "Add to Bag" on any item to start.</div>`;
+      } else {
+        itemsContainer.innerHTML = Array.from(cart.values())
+          .map(
+            (item) => `
+          <div class="cart-row" data-key="${item.key}">
+            <div>
+              <div class="cart-row-title">${item.name}</div>
+              <div class="cart-row-meta">${formatRand(item.price)} each</div>
+              <span class="cart-row-option">${item.option}</span>
+            </div>
+            <div class="cart-row-right">
+              <div class="mini-qty">
+                <button type="button" class="modal-dec" aria-label="Remove one">&minus;</button>
+                <span>${item.qty}</span>
+                <button type="button" class="modal-inc" aria-label="Add one">+</button>
+              </div>
+              <span class="cart-row-subtotal">${formatRand(item.price * item.qty)}</span>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+
+        itemsContainer.querySelectorAll(".modal-dec").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.closest(".cart-row").dataset.key;
+            const cur = cart.get(key);
+            if (cur) updateQty(key, cur.qty - 1);
+          });
+        });
+
+        itemsContainer.querySelectorAll(".modal-inc").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.closest(".cart-row").dataset.key;
+            const cur = cart.get(key);
+            if (cur) updateQty(key, cur.qty + 1);
+          });
+        });
+      }
+
+      document.getElementById("whatsappOrderBtn").href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildFullOrderText())}`;
+    }
+
+    function syncAllUI() {
+      document.querySelectorAll(".card").forEach(renderCardAction);
+      syncFloatingBubbleAndModal();
+    }
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          card.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          card.querySelector(".selected-option-text").textContent = btn.dataset.option;
+          renderCardAction(card);
+        });
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const cartModal = document.getElementById("cartModal");
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      cartModal.classList.add("open");
+      cartModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeModal() {
+      cartModal.classList.remove("open");
+      cartModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeCartBtn").addEventListener("click", closeModal);
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) closeModal();
+    });
+
+    document.getElementById("copyFullOrderBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildFullOrderText());
+        showToast("Order summary copied");
+      } catch {
+        showToast("Tap Send Full Order on WhatsApp");
+      }
+    });
+
+    renderDonorSection();
+    syncAllUI();
+  </script>
+</body>
+</html>
